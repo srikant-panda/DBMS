@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 6: Indexing & Hashing — DBMS RCS5C002</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <a href="index.html" class="nav-brand">DBMS <span>RCS5C002</span></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="primary-nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="questions.html">All Questions</a></li>
+    <li><a href="answers-unit1.html">Unit 1</a></li>
+    <li><a href="answers-unit2.html">Unit 2</a></li>
+    <li><a href="answers-unit3.html">Unit 3</a></li>
+    <li><a href="answers-unit4.html">Unit 4</a></li>
+    <li><a href="answers-unit5.html">Unit 5</a></li>
+    <li><a href="answers-unit6.html" class="active">Unit 6</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-tag">Unit 6</span>
+    <span class="nav-tag nav-tag-muted">Indexing & Hashing</span>
+  </div>
+</nav>
+
+<div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill"></div></div>
+
+<main id="main">
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Unit 6</div>
+    <h1>Unit 6: Indexing & Hashing</h1>
+    <p>B+ trees, indexing methods, hashing techniques, and efficient data access mechanisms.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-layout" style="padding: 2rem 0;">
+
+    <details class="toc" open>
+      <summary class="toc-title">Contents</summary>
+      <ul class="toc-links">
+        <li><a href="#indices">Types of Indices <span class="toc-marks">2M</span></a></li>
+        <li><a href="#primary-secondary">Primary vs Secondary Index <span class="toc-marks">2M</span></a></li>
+        <li><a href="#indexing">Indexing in DBMS <span class="toc-marks">6M</span></a></li>
+        <li><a href="#bplustree">B+ Tree Structure <span class="toc-marks">6M</span></a></li>
+        <li><a href="#hashing">Static vs Dynamic Hashing <span class="toc-marks">6M</span></a></li>
+        <li><a href="#extendible">Extendible Hashing <span class="toc-marks">6M</span></a></li>
+        <li><a href="#multilevel">Multilevel Indexing <span class="toc-marks">6M</span></a></li>
+      </ul>
+    </details>
+
+    <div class="content">
+
+      <div id="indices" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-orange">80% Probability</span>
+          <span class="badge badge-purple">Repeated Topic</span>
+          <h3>Types of Indices in DBMS</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            An index is a data structure that improves speed of data retrieval operations on database tables.
+          </div>
+
+          <h4>Main Types of Indices</h4>
+
+          <ul>
+            <li><strong>Primary Index</strong></li>
+            <li><strong>Secondary Index</strong></li>
+            <li><strong>Clustered Index</strong></li>
+            <li><strong>Non-clustered Index</strong></li>
+            <li><strong>Dense Index</strong></li>
+            <li><strong>Sparse Index</strong></li>
+          </ul>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Faster searching</li>
+            <li>Efficient query execution</li>
+            <li>Reduced disk access time</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="primary-secondary" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-orange">78% Probability</span>
+          <span class="badge badge-purple">Important Theory</span>
+          <h3>Primary Index vs Secondary Index</h3>
+        </div>
+
+        <div class="q-card-body">
+          <table class="styled-table">
+            <tr>
+              <th>Primary Index</th>
+              <th>Secondary Index</th>
+            </tr>
+            <tr>
+              <td>Based on ordering key</td>
+              <td>Based on non-ordering field</td>
+            </tr>
+            <tr>
+              <td>Only one possible</td>
+              <td>Multiple possible</td>
+            </tr>
+            <tr>
+              <td>Usually sparse</td>
+              <td>Usually dense</td>
+            </tr>
+            <tr>
+              <td>Improves sequential access</td>
+              <td>Improves direct searching</td>
+            </tr>
+          </table>
+
+          <h4>Example</h4>
+
+<div class="diagram-box">Student table sorted by RollNo
+→ Primary index on RollNo
+
+Secondary index on Name
+→ Faster search by Name</div>
+        </div>
+      </div>
+
+      <div id="indexing" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">82% Probability</span>
+          <span class="badge badge-purple">Important Theory</span>
+          <h3>Indexing in DBMS</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Indexing is a technique used to improve speed of searching and retrieval operations in a database.
+          </div>
+
+          <h4>Why Indexing is Needed</h4>
+
+          <ul>
+            <li>Reduces disk access operations</li>
+            <li>Improves query performance</li>
+            <li>Speeds up record searching</li>
+            <li>Efficient data retrieval for large databases</li>
+          </ul>
+
+          <h4>Working Principle</h4>
+
+<div class="diagram-box">Without Index:
+Linear search through all records
+→ High time complexity
+
+With Index:
+Direct access using index structure
+→ Faster retrieval</div>
+
+          <h4>Types of Indexing</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Type</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>Dense Index</td>
+              <td>Index entry for every search key value</td>
+            </tr>
+            <tr>
+              <td>Sparse Index</td>
+              <td>Index entry for some search key values only</td>
+            </tr>
+            <tr>
+              <td>Multilevel Index</td>
+              <td>Index on top of another index</td>
+            </tr>
+          </table>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Fast searching</li>
+            <li>Efficient sorting</li>
+            <li>Improves SELECT query performance</li>
+          </ul>
+
+          <h4>Disadvantages</h4>
+
+          <ul>
+            <li>Extra storage required</li>
+            <li>Insertion and deletion become slower</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="bplustree" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-red">88% Probability</span>
+          <span class="badge badge-purple">2024-25 Q2(i)</span>
+          <h3>B+ Tree Structure and Indexing</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            B+ tree is a balanced tree data structure widely used for indexing in DBMS and file systems.
+          </div>
+
+          <h4>Main Features</h4>
+
+          <ul>
+            <li>Balanced multi-level tree</li>
+            <li>All records stored at leaf nodes</li>
+            <li>Leaf nodes linked sequentially</li>
+            <li>Efficient for range queries</li>
+          </ul>
+
+          <h4>Structure of B+ Tree</h4>
+
+<div class="diagram-box">             [30]
+            /    \
+      [10,20]   [40,50]
+       / |  \      /  \
+   [5][15][25] [35][45]
+
+Leaf nodes contain actual data pointers.</div>
+
+          <h4>Components</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Node Type</th>
+              <th>Purpose</th>
+            </tr>
+            <tr>
+              <td>Root Node</td>
+              <td>Starting point of search</td>
+            </tr>
+            <tr>
+              <td>Internal Node</td>
+              <td>Contains search keys</td>
+            </tr>
+            <tr>
+              <td>Leaf Node</td>
+              <td>Stores actual records/pointers</td>
+            </tr>
+          </table>
+
+          <h4>Searching in B+ Tree</h4>
+
+          <ol>
+            <li>Start from root node</li>
+            <li>Compare search key</li>
+            <li>Move to appropriate child node</li>
+            <li>Continue until leaf node reached</li>
+          </ol>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Efficient insertion and deletion</li>
+            <li>Fast searching</li>
+            <li>Supports sequential access</li>
+            <li>Balanced height maintained</li>
+          </ul>
+
+          <h4>Applications</h4>
+
+          <ul>
+            <li>Database indexing</li>
+            <li>File systems</li>
+            <li>Range queries</li>
+          </ul>
+
+          <div class="tip-box">
+            Important exam point: In B+ tree, actual records exist only at leaf nodes.
+          </div>
+        </div>
+      </div>
+
+      <div id="hashing" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-red">85% Probability</span>
+          <span class="badge badge-purple">2024-25 Q2(h)</span>
+          <h3>Static Hashing vs Dynamic Hashing</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Hashing is a technique used for fast data access using hash functions.
+          </div>
+
+          <h4>Static Hashing</h4>
+
+          <p>Number of buckets remains fixed.</p>
+
+<div class="diagram-box">Hash Function:
+h(K) = K mod 10
+
+Fixed number of buckets.</div>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Simple implementation</li>
+            <li>Fast access for stable datasets</li>
+          </ul>
+
+          <h4>Disadvantages</h4>
+
+          <ul>
+            <li>Overflow problem</li>
+            <li>Poor scalability</li>
+          </ul>
+
+          <h4>Dynamic Hashing</h4>
+
+          <p>Number of buckets changes dynamically according to data growth.</p>
+
+<div class="diagram-box">Buckets split dynamically
+when overflow occurs.</div>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Reduces overflow</li>
+            <li>Efficient for growing databases</li>
+            <li>Better scalability</li>
+          </ul>
+
+          <h4>Disadvantages</h4>
+
+          <ul>
+            <li>More complex implementation</li>
+            <li>Extra overhead for bucket splitting</li>
+          </ul>
+
+          <table class="styled-table">
+            <tr>
+              <th>Static Hashing</th>
+              <th>Dynamic Hashing</th>
+            </tr>
+            <tr>
+              <td>Fixed buckets</td>
+              <td>Variable buckets</td>
+            </tr>
+            <tr>
+              <td>Overflow common</td>
+              <td>Overflow minimized</td>
+            </tr>
+            <tr>
+              <td>Less flexible</td>
+              <td>Highly scalable</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div id="extendible" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-green">72% Probability</span>
+          <span class="badge badge-purple">Important Concept</span>
+          <h3>Extendible Hashing</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Extendible hashing is a dynamic hashing technique that uses a directory to manage buckets efficiently.
+          </div>
+
+          <h4>Main Components</h4>
+
+          <ul>
+            <li>Directory</li>
+            <li>Buckets</li>
+            <li>Global depth</li>
+            <li>Local depth</li>
+          </ul>
+
+          <h4>Working</h4>
+
+          <ol>
+            <li>Hash value generated</li>
+            <li>Prefix bits used to access directory</li>
+            <li>Bucket selected</li>
+            <li>If bucket overflows → split bucket</li>
+          </ol>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Efficient dynamic growth</li>
+            <li>Reduced overflow chains</li>
+            <li>Fast searching</li>
+          </ul>
+
+          <h4>Disadvantages</h4>
+
+          <ul>
+            <li>Extra directory memory required</li>
+            <li>Complex implementation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="multilevel" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-green">70% Probability</span>
+          <span class="badge badge-purple">Expected Question</span>
+          <h3>Multilevel Indexing</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Multilevel indexing creates indexes on top of indexes to reduce search space further.
+          </div>
+
+          <h4>Need for Multilevel Indexing</h4>
+
+          <p>Single-level index may become too large for main memory.</p>
+
+          <h4>Structure</h4>
+
+<div class="diagram-box">Top Level Index
+       ↓
+Second Level Index
+       ↓
+Data Blocks</div>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Reduces disk accesses</li>
+            <li>Fast searching in large databases</li>
+            <li>Efficient index organization</li>
+          </ul>
+
+          <h4>Disadvantages</h4>
+
+          <ul>
+            <li>Additional storage overhead</li>
+            <li>Complex maintenance</li>
+          </ul>
+
+          <h4>Applications</h4>
+
+          <ul>
+            <li>Large-scale database systems</li>
+            <li>Operating system file indexing</li>
+            <li>Search engines</li>
+          </ul>
+
+          <div class="note-box">
+            B+ trees are commonly used implementation of multilevel indexing.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+ </div>
+
+</main>
+
+<button class="scroll-top" type="button" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

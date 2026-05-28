@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 1: DBMS Basics — DBMS RCS5C002</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <a href="index.html" class="nav-brand">DBMS <span>RCS5C002</span></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="primary-nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="questions.html">All Questions</a></li>
+    <li><a href="answers-unit1.html" class="active">Unit 1</a></li>
+    <li><a href="answers-unit2.html">Unit 2</a></li>
+    <li><a href="answers-unit3.html">Unit 3</a></li>
+    <li><a href="answers-unit4.html">Unit 4</a></li>
+    <li><a href="answers-unit5.html">Unit 5</a></li>
+    <li><a href="answers-unit6.html">Unit 6</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-tag">Unit 1</span>
+    <span class="nav-tag nav-tag-muted">DBMS Basics</span>
+  </div>
+</nav>
+
+<div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill"></div></div>
+
+<main id="main">
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Unit 1</div>
+    <h1>Unit 1: Introduction to DBMS</h1>
+    <p>Fundamental concepts of database systems, architectures, schemas, metadata, and DBMS advantages.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-layout" style="padding: 2rem 0;">
+
+    <details class="toc" open>
+      <summary class="toc-title">Contents</summary>
+      <ul class="toc-links">
+        <li><a href="#dbms-vs-file">DBMS vs File System <span class="toc-marks">2M</span></a></li>
+        <li><a href="#schema-instance">Schema vs Instance <span class="toc-marks">2M</span></a></li>
+        <li><a href="#metadata">Metadata <span class="toc-marks">2M</span></a></li>
+        <li><a href="#three-schema">Three Schema Architecture <span class="toc-marks">6M</span></a></li>
+        <li><a href="#models">Conceptual vs Internal Model <span class="toc-marks">6M</span></a></li>
+        <li><a href="#advantages">Advantages of DBMS <span class="toc-marks">6M</span></a></li>
+        <li><a href="#data-abstraction">Data Abstraction & Independence <span class="toc-marks">6M</span></a></li>
+      </ul>
+    </details>
+
+    <div class="content">
+
+      <div id="dbms-vs-file" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-red">88% Probability</span>
+          <span class="badge badge-purple">Both Papers</span>
+          <h3>DBMS vs File System</h3>
+        </div>
+
+        <div class="q-card-body">
+          <table class="styled-table">
+            <tr>
+              <th>DBMS</th>
+              <th>File System</th>
+            </tr>
+            <tr>
+              <td>Controls data redundancy</td>
+              <td>High redundancy</td>
+            </tr>
+            <tr>
+              <td>Provides security</td>
+              <td>Limited security</td>
+            </tr>
+            <tr>
+              <td>Supports concurrency control</td>
+              <td>No proper concurrency control</td>
+            </tr>
+            <tr>
+              <td>Data consistency maintained</td>
+              <td>Consistency problems common</td>
+            </tr>
+            <tr>
+              <td>Backup and recovery available</td>
+              <td>Limited recovery support</td>
+            </tr>
+          </table>
+
+          <h4>Conclusion</h4>
+
+          <p>DBMS is more efficient, secure, and reliable compared to traditional file systems.</p>
+        </div>
+      </div>
+
+      <div id="schema-instance" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-orange">82% Probability</span>
+          <span class="badge badge-purple">Repeated Topic</span>
+          <h3>Schema vs Instance</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Schema represents overall database design, while instance represents actual data stored at a particular moment.
+          </div>
+
+          <table class="styled-table">
+            <tr>
+              <th>Schema</th>
+              <th>Instance</th>
+            </tr>
+            <tr>
+              <td>Logical structure of database</td>
+              <td>Actual data in database</td>
+            </tr>
+            <tr>
+              <td>Changes rarely</td>
+              <td>Changes frequently</td>
+            </tr>
+            <tr>
+              <td>Called intension</td>
+              <td>Called extension</td>
+            </tr>
+          </table>
+
+          <h4>Example</h4>
+
+<div class="diagram-box">Schema:
+Student(RollNo, Name, Branch)
+
+Instance:
+101  Rahul  CSE
+102  Aman   IT</div>
+        </div>
+      </div>
+
+      <div id="metadata" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-orange">80% Probability</span>
+          <span class="badge badge-purple">2024-25 Part-I</span>
+          <h3>What is Metadata?</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Metadata is “data about data”. It describes structure, type, constraints, and properties of stored data.
+          </div>
+
+          <h4>Examples of Metadata</h4>
+
+          <ul>
+            <li>Table names</li>
+            <li>Column names</li>
+            <li>Data types</li>
+            <li>Primary keys</li>
+            <li>Relationships</li>
+          </ul>
+
+          <h4>Example</h4>
+
+<div class="diagram-box">Table: Student
+Columns:
+RollNo → INTEGER
+Name → VARCHAR(50)
+Branch → VARCHAR(10)</div>
+
+          <p>This structural information is metadata.</p>
+        </div>
+      </div>
+
+      <div id="three-schema" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">83% Probability</span>
+          <span class="badge badge-purple">2024-25 Q2(a)</span>
+          <h3>Three Schema Architecture</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Three-schema architecture separates user applications from physical database storage using three abstraction levels.
+          </div>
+
+          <h4>Architecture Diagram</h4>
+
+<div class="diagram-box">+----------------------+
+|  External Level      |
+|  (User Views)        |
++----------------------+
+           |
+           v
++----------------------+
+|  Conceptual Level    |
+|  (Logical Structure) |
++----------------------+
+           |
+           v
++----------------------+
+|  Internal Level      |
+|  (Physical Storage)  |
++----------------------+</div>
+
+          <h4>1. External Level</h4>
+
+          <p>Defines different user views of database.</p>
+
+          <h4>2. Conceptual Level</h4>
+
+          <p>Represents complete logical structure of database.</p>
+
+          <h4>3. Internal Level</h4>
+
+          <p>Describes physical storage structure and access methods.</p>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Provides data abstraction</li>
+            <li>Ensures data independence</li>
+            <li>Improves security</li>
+            <li>Simplifies database management</li>
+          </ul>
+
+          <h4>Data Independence</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Type</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>Logical Data Independence</td>
+              <td>Conceptual schema changes without affecting external schema</td>
+            </tr>
+            <tr>
+              <td>Physical Data Independence</td>
+              <td>Internal schema changes without affecting conceptual schema</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div id="models" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">78% Probability</span>
+          <span class="badge badge-purple">Expected</span>
+          <h3>Conceptual Model vs Internal Model</h3>
+        </div>
+
+        <div class="q-card-body">
+          <table class="styled-table">
+            <tr>
+              <th>Conceptual Model</th>
+              <th>Internal Model</th>
+            </tr>
+            <tr>
+              <td>Describes logical database structure</td>
+              <td>Describes physical storage details</td>
+            </tr>
+            <tr>
+              <td>User-oriented</td>
+              <td>System-oriented</td>
+            </tr>
+            <tr>
+              <td>Independent of hardware</td>
+              <td>Depends on storage structure</td>
+            </tr>
+            <tr>
+              <td>Uses entities and relationships</td>
+              <td>Uses files, indexes, pointers</td>
+            </tr>
+          </table>
+
+          <h4>Conceptual Model Example</h4>
+
+<div class="diagram-box">Student(StudentID, Name, Branch)</div>
+
+          <h4>Internal Model Example</h4>
+
+<div class="diagram-box">Data stored using B+ tree index
+Stored in disk blocks</div>
+
+          <h4>Importance</h4>
+
+          <ul>
+            <li>Conceptual model simplifies design</li>
+            <li>Internal model improves storage efficiency</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="advantages" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">80% Probability</span>
+          <span class="badge badge-purple">Important Theory</span>
+          <h3>Advantages of DBMS</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            DBMS provides systematic and efficient management of data compared to traditional file systems.
+          </div>
+
+          <h4>Main Advantages</h4>
+
+          <ul>
+            <li><strong>Reduced Data Redundancy:</strong> Duplicate data minimized.</li>
+            <li><strong>Improved Consistency:</strong> Same data remains consistent across database.</li>
+            <li><strong>Data Sharing:</strong> Multiple users can access data simultaneously.</li>
+            <li><strong>Security:</strong> Access permissions and authentication available.</li>
+            <li><strong>Backup and Recovery:</strong> Recovery possible after failure.</li>
+            <li><strong>Data Independence:</strong> Changes at one level do not affect others.</li>
+            <li><strong>Concurrency Control:</strong> Supports multiple transactions safely.</li>
+          </ul>
+
+          <h4>Applications of DBMS</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Application Area</th>
+              <th>Use</th>
+            </tr>
+            <tr>
+              <td>Banking</td>
+              <td>Account management</td>
+            </tr>
+            <tr>
+              <td>Education</td>
+              <td>Student information systems</td>
+            </tr>
+            <tr>
+              <td>Hospital</td>
+              <td>Patient records</td>
+            </tr>
+            <tr>
+              <td>E-commerce</td>
+              <td>Product and order management</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div id="data-abstraction" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-green">72% Probability</span>
+          <span class="badge badge-purple">Important Concept</span>
+          <h3>Data Abstraction and Data Independence</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Data abstraction hides unnecessary implementation details from users and shows only required information.
+          </div>
+
+          <h4>Levels of Data Abstraction</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Level</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>Physical Level</td>
+              <td>How data stored physically</td>
+            </tr>
+            <tr>
+              <td>Logical Level</td>
+              <td>Overall database structure</td>
+            </tr>
+            <tr>
+              <td>View Level</td>
+              <td>User-specific database views</td>
+            </tr>
+          </table>
+
+          <h4>Diagram</h4>
+
+<div class="diagram-box">View Level
+   ↓
+Logical Level
+   ↓
+Physical Level</div>
+
+          <h4>Data Independence</h4>
+
+          <p>Ability to modify schema at one level without affecting higher levels.</p>
+
+          <h4>Types</h4>
+
+          <ul>
+            <li><strong>Physical Data Independence:</strong> Changes in storage do not affect logical schema.</li>
+            <li><strong>Logical Data Independence:</strong> Changes in logical schema do not affect user views.</li>
+          </ul>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Improves maintainability</li>
+            <li>Reduces application dependency</li>
+            <li>Simplifies database modification</li>
+            <li>Improves security and abstraction</li>
+          </ul>
+
+          <div class="note-box">
+            Important exam point: Data abstraction is achieved using three-schema architecture.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+ </div>
+
+</main>
+
+<button class="scroll-top" type="button" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

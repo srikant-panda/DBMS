@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5: Transactions & Concurrency — DBMS RCS5C002</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <a href="index.html" class="nav-brand">DBMS <span>RCS5C002</span></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="primary-nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="questions.html">All Questions</a></li>
+    <li><a href="answers-unit1.html">Unit 1</a></li>
+    <li><a href="answers-unit2.html">Unit 2</a></li>
+    <li><a href="answers-unit3.html">Unit 3</a></li>
+    <li><a href="answers-unit4.html">Unit 4</a></li>
+    <li><a href="answers-unit5.html" class="active">Unit 5</a></li>
+    <li><a href="answers-unit6.html">Unit 6</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-tag">Unit 5</span>
+    <span class="nav-tag nav-tag-muted">2nd Most Important</span>
+  </div>
+</nav>
+
+<div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill"></div></div>
+
+<main id="main">
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Unit 5</div>
+    <h1>Unit 5: Transactions & Concurrency Control</h1>
+    <p>One of the highest-scoring units in DBMS. Serializability and 2PL are extremely important for 16-mark questions.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-layout" style="padding: 2rem 0;">
+
+    <details class="toc" open>
+      <summary class="toc-title">Contents</summary>
+      <ul class="toc-links">
+        <li><a href="#acid">ACID Properties <span class="toc-marks">2M</span></a></li>
+        <li><a href="#states">Transaction States <span class="toc-marks">6M</span></a></li>
+        <li><a href="#logging">Logging & Recovery <span class="toc-marks">6M</span></a></li>
+        <li><a href="#timestamp">Timestamp Ordering <span class="toc-marks">6M</span></a></li>
+        <li><a href="#optimization">Query Optimization <span class="toc-marks">6M</span></a></li>
+        <li><a href="#locking">Locking Techniques <span class="toc-marks">6M</span></a></li>
+        <li><a href="#serializability">Conflict & View Serializability <span class="toc-marks">16M</span></a></li>
+        <li><a href="#twophase">2PL & Deadlocks <span class="toc-marks">16M</span></a></li>
+      </ul>
+    </details>
+
+    <div class="content">
+
+      <div id="acid" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-red">90% Probability</span>
+          <span class="badge badge-purple">Both Papers</span>
+          <h3>Explain ACID Properties</h3>
+        </div>
+        <div class="q-card-body">
+          <div class="def-box">
+            ACID properties are the fundamental properties that ensure reliable and correct execution of database transactions.
+          </div>
+
+          <table class="styled-table">
+            <tr>
+              <th>Property</th>
+              <th>Meaning</th>
+            </tr>
+            <tr>
+              <td><strong>Atomicity</strong></td>
+              <td>Transaction executes completely or not at all.</td>
+            </tr>
+            <tr>
+              <td><strong>Consistency</strong></td>
+              <td>Database remains in a valid state before and after transaction.</td>
+            </tr>
+            <tr>
+              <td><strong>Isolation</strong></td>
+              <td>Concurrent transactions do not interfere with each other.</td>
+            </tr>
+            <tr>
+              <td><strong>Durability</strong></td>
+              <td>Committed data is permanently stored even after system failure.</td>
+            </tr>
+          </table>
+
+          <h4>Example</h4>
+          <p>During online money transfer, money should either be deducted and credited completely or the entire transaction should rollback.</p>
+        </div>
+      </div>
+
+      <div id="states" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">75% Probability</span>
+          <span class="badge badge-purple">2023-24 Part-II</span>
+          <h3>Transaction States and State Transitions</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            During execution, a transaction passes through several states until it either commits successfully or aborts.
+          </div>
+
+          <h4>Main Transaction States</h4>
+
+<div class="diagram-box">START
+  |
+  v
+ACTIVE
+  |
+  | successful completion
+  v
+PARTIALLY COMMITTED
+  |
+  v
+COMMITTED
+
+If failure occurs:
+ACTIVE ------------> FAILED
+                         |
+                         v
+                     ABORTED</div>
+
+          <h4>Explanation of States</h4>
+
+          <ul>
+            <li><strong>Active:</strong> Transaction is currently executing read/write operations.</li>
+            <li><strong>Partially Committed:</strong> Last statement executed but changes not permanently stored yet.</li>
+            <li><strong>Committed:</strong> Transaction completed successfully and changes permanently saved.</li>
+            <li><strong>Failed:</strong> Transaction cannot proceed because of system crash, deadlock, or logical error.</li>
+            <li><strong>Aborted:</strong> Database restored to previous consistent state using rollback.</li>
+          </ul>
+
+          <h4>Possible Sequences</h4>
+
+<div class="code-block">Successful Execution:
+Active → Partially Committed → Committed
+
+Failure Before Commit:
+Active → Failed → Aborted
+
+Failure After Partial Commit:
+Active → Partially Committed → Failed → Aborted</div>
+
+          <div class="tip-box">
+            Important exam point: Commit means changes become permanent. Abort means rollback restores old data.
+          </div>
+        </div>
+      </div>
+
+      <div id="logging" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">85% Probability</span>
+          <span class="badge badge-purple">2024-25 Q2(g)</span>
+          <h3>Logging and Recovery in DBMS</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Logging is the process of recording all transaction operations in a log file so that the database can be recovered after failure.
+          </div>
+
+          <h4>Purpose of Logging</h4>
+
+          <ul>
+            <li>Recover database after crash</li>
+            <li>Maintain atomicity and durability</li>
+            <li>Undo incomplete transactions</li>
+            <li>Redo committed transactions</li>
+          </ul>
+
+          <h4>Log Record Format</h4>
+
+<div class="code-block">&lt;T1 START&gt;
+&lt;T1, A, 500, 700&gt;
+&lt;T1 COMMIT&gt;</div>
+
+          <p>Meaning:</p>
+
+          <ul>
+            <li>T1 started execution</li>
+            <li>Attribute A changed from 500 to 700</li>
+            <li>T1 committed successfully</li>
+          </ul>
+
+          <h4>Recovery Techniques</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Technique</th>
+              <th>Purpose</th>
+            </tr>
+            <tr>
+              <td><strong>Undo</strong></td>
+              <td>Reverse effects of incomplete transactions</td>
+            </tr>
+            <tr>
+              <td><strong>Redo</strong></td>
+              <td>Reapply committed transactions</td>
+            </tr>
+          </table>
+
+          <h4>Checkpointing</h4>
+
+          <p>Checkpointing periodically saves database state to reduce recovery time after crash.</p>
+
+          <div class="note-box">
+            WAL (Write Ahead Logging): Log record must be written to stable storage before database update.
+          </div>
+        </div>
+      </div>
+
+      <div id="timestamp" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">80% Probability</span>
+          <span class="badge badge-purple">2023-24 Q4</span>
+          <h3>Timestamp Ordering Protocol</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Timestamp ordering protocol ensures serializability by assigning a unique timestamp to every transaction.
+          </div>
+
+          <h4>Basic Idea</h4>
+
+          <p>Older transactions get smaller timestamps. Operations must execute according to timestamp order.</p>
+
+          <h4>Rules</h4>
+
+          <ul>
+            <li>Read operation allowed only if timestamp condition satisfied</li>
+            <li>Write operation allowed only if no younger transaction already modified data</li>
+            <li>Violating transaction is rolled back</li>
+          </ul>
+
+          <h4>Why New Timestamp is Needed After Rollback?</h4>
+
+          <p>If the rolled-back transaction keeps the old timestamp, it may repeatedly conflict with younger transactions and continuously rollback.</p>
+
+          <div class="diagram-box">T1 (old timestamp)
+T2 modifies data
+T1 tries write → rollback
+
+If T1 keeps old timestamp:
+Again conflicts with T2
+Again rollback
+→ starvation problem</div>
+
+          <p>Assigning a new timestamp makes the restarted transaction younger and prevents infinite rollback.</p>
+        </div>
+      </div>
+
+      <div id="optimization" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-green">70% Probability</span>
+          <span class="badge badge-purple">Expected Question</span>
+          <h3>Goals of Query Optimization</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Query optimization is the process of selecting the most efficient execution strategy for a query.
+          </div>
+
+          <h4>Main Goals</h4>
+
+          <ul>
+            <li>Reduce query execution time</li>
+            <li>Reduce disk I/O operations</li>
+            <li>Minimize CPU usage</li>
+            <li>Use indexes efficiently</li>
+            <li>Improve overall database performance</li>
+          </ul>
+
+          <h4>Optimization Techniques</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Technique</th>
+              <th>Purpose</th>
+            </tr>
+            <tr>
+              <td>Indexing</td>
+              <td>Fast data retrieval</td>
+            </tr>
+            <tr>
+              <td>Selection Pushdown</td>
+              <td>Reduce intermediate tuples</td>
+            </tr>
+            <tr>
+              <td>Join Reordering</td>
+              <td>Reduce join cost</td>
+            </tr>
+            <tr>
+              <td>Using Statistics</td>
+              <td>Estimate efficient execution plan</td>
+            </tr>
+          </table>
+
+          <div class="tip-box">
+            Query optimizer chooses the lowest-cost execution plan among many alternatives.
+          </div>
+        </div>
+      </div>
+
+      <div id="locking" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">80% Probability</span>
+          <span class="badge badge-purple">2023-24 Q4</span>
+          <h3>Locking Techniques for Concurrency Control</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Locking is a mechanism used to control concurrent access to data items and maintain database consistency.
+          </div>
+
+          <h4>Types of Locks</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Lock Type</th>
+              <th>Purpose</th>
+            </tr>
+            <tr>
+              <td>Shared Lock (S)</td>
+              <td>Allows reading only</td>
+            </tr>
+            <tr>
+              <td>Exclusive Lock (X)</td>
+              <td>Allows reading and writing</td>
+            </tr>
+          </table>
+
+          <h4>Lock Compatibility</h4>
+
+<div class="diagram-box">        Existing Lock
+Request     S      X
+----------------------
+S           YES    NO
+X           NO     NO</div>
+
+          <h4>Locking Techniques</h4>
+
+          <ul>
+            <li><strong>Binary Lock:</strong> Item is either locked or unlocked.</li>
+            <li><strong>Shared/Exclusive Lock:</strong> Supports concurrent reads.</li>
+            <li><strong>Two-Phase Locking:</strong> Growing and shrinking phases.</li>
+            <li><strong>Tree Locking Protocol:</strong> Uses hierarchical structure.</li>
+          </ul>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Prevents lost update problem</li>
+            <li>Maintains serializability</li>
+            <li>Ensures consistency during concurrent execution</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="serializability" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">16 Marks</span>
+          <span class="badge badge-red">98% Probability</span>
+          <span class="badge badge-purple">Both 2023-24 & 2024-25</span>
+          <h3>Conflict and View Serializability</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="tip-box">
+            This is the MOST IMPORTANT DBMS numerical question. Almost guaranteed in Part III.
+          </div>
+
+          <h4>Serial Schedule</h4>
+
+          <p>A serial schedule executes transactions one after another without overlap.</p>
+
+          <h4>Serializable Schedule</h4>
+
+          <p>A concurrent schedule is serializable if it produces the same result as some serial schedule.</p>
+
+          <h4>Conflict Serializability</h4>
+
+          <div class="def-box">
+            A schedule is conflict serializable if it can be transformed into a serial schedule by swapping non-conflicting operations.
+          </div>
+
+          <h4>Conflicting Operations</h4>
+
+          <p>Two operations conflict if:</p>
+
+          <ul>
+            <li>They belong to different transactions</li>
+            <li>Operate on same data item</li>
+            <li>At least one operation is WRITE</li>
+          </ul>
+
+          <h4>Precedence Graph Method</h4>
+
+<div class="code-block">Steps:
+1. Create one node for each transaction
+2. Add edge Ti → Tj if Ti's operation conflicts with and occurs before Tj's operation
+3. If graph has cycle → NOT conflict serializable
+4. If graph has no cycle → conflict serializable</div>
+
+          <h4>Example Schedule</h4>
+
+<div class="diagram-box">Schedule S:
+R1(X) W1(X) R2(X) W2(X)</div>
+
+          <h4>Construct Precedence Graph</h4>
+
+          <ul>
+            <li>W1(X) conflicts with R2(X)</li>
+            <li>W1(X) conflicts with W2(X)</li>
+          </ul>
+
+<div class="diagram-box">T1 → T2
+
+No cycle present
+Therefore schedule is conflict serializable.</div>
+
+          <h4>View Serializability</h4>
+
+          <div class="def-box">
+            A schedule is view serializable if it is view equivalent to a serial schedule.
+          </div>
+
+          <h4>Conditions for View Equivalence</h4>
+
+          <ol>
+            <li>Initial read must come from same transaction</li>
+            <li>Read-from relationship must remain same</li>
+            <li>Final write on each item must remain same</li>
+          </ol>
+
+          <h4>Difference Between Conflict and View Serializability</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Conflict Serializability</th>
+              <th>View Serializability</th>
+            </tr>
+            <tr>
+              <td>Stronger condition</td>
+              <td>Weaker condition</td>
+            </tr>
+            <tr>
+              <td>Easy to test using graph</td>
+              <td>Difficult to test</td>
+            </tr>
+            <tr>
+              <td>Every conflict serializable schedule is view serializable</td>
+              <td>Reverse not always true</td>
+            </tr>
+          </table>
+
+          <div class="note-box">
+            Important theorem: Conflict serializable ⊂ View serializable.
+          </div>
+        </div>
+      </div>
+
+      <div id="twophase" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">16 Marks</span>
+          <span class="badge badge-red">93% Probability</span>
+          <span class="badge badge-purple">2024-25 Q6</span>
+          <h3>Two-Phase Locking Protocol and Deadlocks</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Two-Phase Locking (2PL) is a concurrency control protocol that guarantees conflict serializability.
+          </div>
+
+          <h4>Why 2PL is Required</h4>
+
+          <ul>
+            <li>Basic locking alone cannot guarantee serializability</li>
+            <li>2PL ensures proper ordering of lock acquisition and release</li>
+            <li>Prevents inconsistent database states</li>
+          </ul>
+
+          <h4>Two Phases of 2PL</h4>
+
+<div class="diagram-box">1. Growing Phase
+   - Transaction can acquire locks
+   - Cannot release locks
+
+2. Shrinking Phase
+   - Transaction can release locks
+   - Cannot acquire new locks</div>
+
+          <h4>Example</h4>
+
+<div class="code-block">T1:
+Lock-X(A)
+Read(A)
+Write(A)
+Lock-X(B)
+Write(B)
+Unlock(A)
+Unlock(B)</div>
+
+          <h4>Deadlock in 2PL</h4>
+
+          <div class="def-box">
+            Deadlock occurs when two or more transactions wait indefinitely for each other to release locks.
+          </div>
+
+          <h4>Deadlock Example</h4>
+
+<div class="diagram-box">T1 locks A
+T2 locks B
+T1 requests B → waits
+T2 requests A → waits
+
+Both waiting forever → DEADLOCK</div>
+
+          <h4>Deadlock Detection</h4>
+
+          <p>Use Wait-For Graph.</p>
+
+<div class="diagram-box">T1 → T2
+T2 → T1
+
+Cycle exists → Deadlock detected</div>
+
+          <h4>Deadlock Prevention Techniques</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Technique</th>
+              <th>Idea</th>
+            </tr>
+            <tr>
+              <td>Wait-Die</td>
+              <td>Older waits, younger aborts</td>
+            </tr>
+            <tr>
+              <td>Wound-Wait</td>
+              <td>Older aborts younger transaction</td>
+            </tr>
+            <tr>
+              <td>Timeout</td>
+              <td>Abort transaction after waiting too long</td>
+            </tr>
+          </table>
+
+          <h4>Advantages of 2PL</h4>
+
+          <ul>
+            <li>Guarantees conflict serializability</li>
+            <li>Maintains database consistency</li>
+            <li>Widely used in DBMS implementations</li>
+          </ul>
+
+          <h4>Disadvantages</h4>
+
+          <ul>
+            <li>Deadlocks possible</li>
+            <li>Reduced concurrency because of locking</li>
+            <li>Extra overhead for lock management</li>
+          </ul>
+
+          <div class="tip-box">
+            Exam keyword: 2PL guarantees conflict serializability but may cause deadlocks.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+ </div>
+
+</main>
+
+<button class="scroll-top" type="button" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>
+

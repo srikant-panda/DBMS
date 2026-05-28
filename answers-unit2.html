@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2: Relational Model & SQL — DBMS RCS5C002</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <a href="index.html" class="nav-brand">DBMS <span>RCS5C002</span></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="primary-nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="questions.html">All Questions</a></li>
+    <li><a href="answers-unit1.html">Unit 1</a></li>
+    <li><a href="answers-unit2.html" class="active">Unit 2</a></li>
+    <li><a href="answers-unit3.html">Unit 3</a></li>
+    <li><a href="answers-unit4.html">Unit 4</a></li>
+    <li><a href="answers-unit5.html">Unit 5</a></li>
+    <li><a href="answers-unit6.html">Unit 6</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-tag">Unit 2</span>
+    <span class="nav-tag nav-tag-muted">SQL Important</span>
+  </div>
+</nav>
+
+<div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill"></div></div>
+
+<main id="main">
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Unit 2</div>
+    <h1>Unit 2: Relational Model & SQL</h1>
+    <p>SQL programming, relational algebra, integrity constraints, and schema-based numerical questions.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-layout" style="padding: 2rem 0;">
+
+    <details class="toc" open>
+      <summary class="toc-title">Contents</summary>
+      <ul class="toc-links">
+        <li><a href="#pkfk">Primary Key vs Foreign Key <span class="toc-marks">2M</span></a></li>
+        <li><a href="#views">Views in SQL <span class="toc-marks">2M</span></a></li>
+        <li><a href="#nested">Nested vs Correlated Query <span class="toc-marks">2M</span></a></li>
+        <li><a href="#integrity">Integrity Constraints <span class="toc-marks">6M</span></a></li>
+        <li><a href="#relalgebra">Relational Algebra <span class="toc-marks">6M</span></a></li>
+        <li><a href="#groupby">SELECT and GROUP BY <span class="toc-marks">6M</span></a></li>
+        <li><a href="#sql-schema">SQL Queries on Schema <span class="toc-marks">16M</span></a></li>
+      </ul>
+    </details>
+
+    <div class="content">
+
+      <div id="pkfk" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-orange">80% Probability</span>
+          <span class="badge badge-purple">Repeated Topic</span>
+          <h3>Primary Key vs Foreign Key</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            A primary key uniquely identifies each tuple in a relation, while a foreign key establishes relationship between two relations.
+          </div>
+
+          <table class="styled-table">
+            <tr>
+              <th>Primary Key</th>
+              <th>Foreign Key</th>
+            </tr>
+            <tr>
+              <td>Uniquely identifies tuple</td>
+              <td>References primary key of another table</td>
+            </tr>
+            <tr>
+              <td>Cannot contain NULL</td>
+              <td>Can contain NULL</td>
+            </tr>
+            <tr>
+              <td>Only one primary key per table</td>
+              <td>Multiple foreign keys possible</td>
+            </tr>
+          </table>
+
+          <h4>Example</h4>
+
+<div class="diagram-box">Student(StudentID, Name)
+Course(CourseID, StudentID)
+
+StudentID in Student → Primary Key
+StudentID in Course → Foreign Key</div>
+        </div>
+      </div>
+
+      <div id="views" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-orange">78% Probability</span>
+          <span class="badge badge-purple">Expected</span>
+          <h3>What is a View in SQL?</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            A view is a virtual table derived from one or more base tables using an SQL query.
+          </div>
+
+          <h4>Syntax</h4>
+
+<div class="code-block">CREATE VIEW view_name AS
+SELECT column1, column2
+FROM table_name
+WHERE condition;</div>
+
+          <h4>Example</h4>
+
+<div class="code-block">CREATE VIEW CS_Students AS
+SELECT RollNo, Name
+FROM Student
+WHERE Branch = 'CSE';</div>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Provides data security</li>
+            <li>Hides complex queries</li>
+            <li>Simplifies data access</li>
+            <li>Restricts unnecessary columns</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="nested" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-green">72% Probability</span>
+          <span class="badge badge-purple">Expected</span>
+          <h3>Nested Query vs Correlated Query</h3>
+        </div>
+
+        <div class="q-card-body">
+          <table class="styled-table">
+            <tr>
+              <th>Nested Query</th>
+              <th>Correlated Query</th>
+            </tr>
+            <tr>
+              <td>Executed once</td>
+              <td>Executed repeatedly for each row</td>
+            </tr>
+            <tr>
+              <td>Independent of outer query</td>
+              <td>Depends on outer query</td>
+            </tr>
+            <tr>
+              <td>Faster</td>
+              <td>Usually slower</td>
+            </tr>
+          </table>
+
+          <h4>Nested Query Example</h4>
+
+<div class="code-block">SELECT Name
+FROM Student
+WHERE Marks > (
+  SELECT AVG(Marks)
+  FROM Student
+);</div>
+
+          <h4>Correlated Query Example</h4>
+
+<div class="code-block">SELECT S1.Name
+FROM Student S1
+WHERE Marks > (
+  SELECT AVG(Marks)
+  FROM Student S2
+  WHERE S1.Branch = S2.Branch
+);</div>
+        </div>
+      </div>
+
+      <div id="integrity" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">82% Probability</span>
+          <span class="badge badge-purple">Both Papers</span>
+          <h3>Entity Integrity and Referential Integrity</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Integrity constraints are rules that maintain accuracy and consistency of data in a database.
+          </div>
+
+          <h4>1. Entity Integrity</h4>
+
+          <p>Entity integrity states that primary key values cannot be NULL.</p>
+
+<div class="diagram-box">Student(StudentID, Name)
+
+StudentID is PRIMARY KEY
+→ Cannot be NULL</div>
+
+          <h4>Why Important?</h4>
+
+          <ul>
+            <li>Ensures each record is uniquely identifiable</li>
+            <li>Prevents duplicate or invalid tuples</li>
+          </ul>
+
+          <h4>2. Referential Integrity</h4>
+
+          <p>Foreign key value must either match a primary key value in referenced table or be NULL.</p>
+
+<div class="diagram-box">Student(StudentID, Name)
+Course(CourseID, StudentID)
+
+StudentID in Course references Student table.</div>
+
+          <h4>Violation Example</h4>
+
+<div class="code-block">Student Table:
+101  Rahul
+102  Aman
+
+Course Table:
+C1   105
+
+105 does not exist in Student table
+→ Referential integrity violation</div>
+
+          <h4>Advantages of Integrity Constraints</h4>
+
+          <ul>
+            <li>Maintains data consistency</li>
+            <li>Prevents invalid entries</li>
+            <li>Improves database reliability</li>
+            <li>Ensures relationship correctness</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="relalgebra" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">80% Probability</span>
+          <span class="badge badge-purple">2024-25 Q2(j)</span>
+          <h3>Relational Algebra Operations</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Relational algebra is a procedural query language used to perform operations on relations.
+          </div>
+
+          <h4>1. UNION ( ∪ )</h4>
+
+          <p>Combines tuples from two relations.</p>
+
+<div class="diagram-box">R = {1,2,3}
+S = {3,4,5}
+
+R ∪ S = {1,2,3,4,5}</div>
+
+          <h4>Condition</h4>
+
+          <p>Relations must be union-compatible.</p>
+
+          <h4>2. INTERSECTION ( ∩ )</h4>
+
+          <p>Returns common tuples from two relations.</p>
+
+<div class="diagram-box">R ∩ S = {3}</div>
+
+          <h4>3. DIFFERENCE ( − )</h4>
+
+          <p>Returns tuples present in first relation but not in second.</p>
+
+<div class="diagram-box">R − S = {1,2}</div>
+
+          <h4>Applications</h4>
+
+          <ul>
+            <li>Data retrieval</li>
+            <li>Query optimization</li>
+            <li>Database query processing</li>
+          </ul>
+
+          <table class="styled-table">
+            <tr>
+              <th>Operation</th>
+              <th>Meaning</th>
+            </tr>
+            <tr>
+              <td>UNION</td>
+              <td>All tuples from both relations</td>
+            </tr>
+            <tr>
+              <td>INTERSECTION</td>
+              <td>Common tuples</td>
+            </tr>
+            <tr>
+              <td>DIFFERENCE</td>
+              <td>Tuples in first relation only</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div id="groupby" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">78% Probability</span>
+          <span class="badge badge-purple">2024-25 Q2(d)</span>
+          <h3>SELECT and GROUP BY Clauses in SQL</h3>
+        </div>
+
+        <div class="q-card-body">
+          <h4>SELECT Clause</h4>
+
+          <div class="def-box">
+            SELECT is used to retrieve data from one or more tables.
+          </div>
+
+          <h4>Example</h4>
+
+<div class="code-block">SELECT Name, Marks
+FROM Student
+WHERE Marks > 80;</div>
+
+          <h4>GROUP BY Clause</h4>
+
+          <div class="def-box">
+            GROUP BY groups rows having same values into summary rows.
+          </div>
+
+          <h4>Example</h4>
+
+<div class="code-block">SELECT Branch, AVG(Marks)
+FROM Student
+GROUP BY Branch;</div>
+
+          <h4>Output Meaning</h4>
+
+          <p>Calculates average marks branch-wise.</p>
+
+          <h4>Aggregate Functions Used with GROUP BY</h4>
+
+          <ul>
+            <li>COUNT()</li>
+            <li>SUM()</li>
+            <li>AVG()</li>
+            <li>MAX()</li>
+            <li>MIN()</li>
+          </ul>
+
+          <h4>HAVING Clause</h4>
+
+<div class="code-block">SELECT Branch, COUNT(*)
+FROM Student
+GROUP BY Branch
+HAVING COUNT(*) > 5;</div>
+
+          <p>HAVING filters grouped data.</p>
+        </div>
+      </div>
+
+      <div id="sql-schema" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">16 Marks</span>
+          <span class="badge badge-red">90% Probability</span>
+          <span class="badge badge-purple">2024-25 Q3</span>
+          <h3>SQL Queries on Given Schema</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="tip-box">
+            This is one of the most important Part-III questions. Practice SQL syntax carefully.
+          </div>
+
+          <h4>Given Schema</h4>
+
+<div class="diagram-box">PERSON(P_id, F_name, L_name, Occupation, Salary, City)
+
+ORDER(O_id, P_id, Item, Quantity, Price, Order_date)</div>
+
+          <h4>1. Names Starting with 'S'</h4>
+
+<div class="code-block">SELECT F_name, L_name
+FROM PERSON
+WHERE F_name LIKE 'S%';</div>
+
+          <h4>Explanation</h4>
+
+          <p>LIKE 'S%' returns names beginning with letter S.</p>
+
+          <h4>2. Persons Who Ordered on Same Date</h4>
+
+<div class="code-block">SELECT DISTINCT P1.P_id
+FROM ORDER P1, ORDER P2
+WHERE P1.Order_date = P2.Order_date
+AND P1.P_id != P2.P_id;</div>
+
+          <h4>Explanation</h4>
+
+          <p>Self join compares orders having same order date.</p>
+
+          <h4>3. Persons Who Have Not Ordered</h4>
+
+<div class="code-block">SELECT F_name, L_name
+FROM PERSON
+WHERE P_id NOT IN (
+    SELECT P_id
+    FROM ORDER
+);</div>
+
+          <h4>Alternative Using NOT EXISTS</h4>
+
+<div class="code-block">SELECT F_name, L_name
+FROM PERSON P
+WHERE NOT EXISTS (
+    SELECT *
+    FROM ORDER O
+    WHERE P.P_id = O.P_id
+);</div>
+
+          <h4>4. Highest Ordered Item</h4>
+
+<div class="code-block">SELECT Item, MAX(Quantity)
+FROM ORDER
+GROUP BY Item;</div>
+
+          <h4>More Important SQL Queries</h4>
+
+          <h4>Total Salary by City</h4>
+
+<div class="code-block">SELECT City, SUM(Salary)
+FROM PERSON
+GROUP BY City;</div>
+
+          <h4>Find Average Price</h4>
+
+<div class="code-block">SELECT AVG(Price)
+FROM ORDER;</div>
+
+          <h4>Join PERSON and ORDER Tables</h4>
+
+<div class="code-block">SELECT P.F_name, O.Item
+FROM PERSON P
+JOIN ORDER O
+ON P.P_id = O.P_id;</div>
+
+          <h4>Important SQL Keywords</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Keyword</th>
+              <th>Purpose</th>
+            </tr>
+            <tr>
+              <td>SELECT</td>
+              <td>Retrieve data</td>
+            </tr>
+            <tr>
+              <td>WHERE</td>
+              <td>Apply condition</td>
+            </tr>
+            <tr>
+              <td>GROUP BY</td>
+              <td>Grouping tuples</td>
+            </tr>
+            <tr>
+              <td>HAVING</td>
+              <td>Condition on groups</td>
+            </tr>
+            <tr>
+              <td>ORDER BY</td>
+              <td>Sorting results</td>
+            </tr>
+            <tr>
+              <td>JOIN</td>
+              <td>Combine tables</td>
+            </tr>
+          </table>
+
+          <div class="note-box">
+            Important exam tip: Always write SQL keywords in uppercase for better presentation.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+ </div>
+
+</main>
+
+<button class="scroll-top" type="button" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

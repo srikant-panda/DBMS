@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 3: ER Diagrams & Database Design — DBMS RCS5C002</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <a href="index.html" class="nav-brand">DBMS <span>RCS5C002</span></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="primary-nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="questions.html">All Questions</a></li>
+    <li><a href="answers-unit1.html">Unit 1</a></li>
+    <li><a href="answers-unit2.html">Unit 2</a></li>
+    <li><a href="answers-unit3.html" class="active">Unit 3</a></li>
+    <li><a href="answers-unit4.html">Unit 4</a></li>
+    <li><a href="answers-unit5.html">Unit 5</a></li>
+    <li><a href="answers-unit6.html">Unit 6</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-tag">Unit 3</span>
+    <span class="nav-tag nav-tag-muted">ER Design</span>
+  </div>
+</nav>
+
+<div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill"></div></div>
+
+<main id="main">
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Unit 3</div>
+    <h1>Unit 3: ER Diagrams & Database Design</h1>
+    <p>ER modeling, schema design, weak entities, and university database system design questions.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-layout" style="padding: 2rem 0;">
+
+    <details class="toc" open>
+      <summary class="toc-title">Contents</summary>
+      <ul class="toc-links">
+        <li><a href="#advantages">Advantages of ER Diagram <span class="toc-marks">2M</span></a></li>
+        <li><a href="#weak-entity">Weak Entity Set <span class="toc-marks">6M</span></a></li>
+        <li><a href="#constraints">Integrity Constraints <span class="toc-marks">6M</span></a></li>
+        <li><a href="#er-components">Components of ER Model <span class="toc-marks">6M</span></a></li>
+        <li><a href="#mapping">ER to Relational Mapping <span class="toc-marks">6M</span></a></li>
+        <li><a href="#university-er">University System Database Design <span class="toc-marks">16M</span></a></li>
+      </ul>
+    </details>
+
+    <div class="content">
+
+      <div id="advantages" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-orange">75% Probability</span>
+          <span class="badge badge-purple">Expected</span>
+          <h3>Advantages of ER Diagram</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            ER (Entity Relationship) diagram is a graphical representation of entities, attributes, and relationships in a database system.
+          </div>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Provides clear visual representation of database structure</li>
+            <li>Helps in database design before implementation</li>
+            <li>Improves communication between developers and users</li>
+            <li>Identifies relationships among entities</li>
+            <li>Reduces database design errors</li>
+            <li>Simplifies schema generation process</li>
+          </ul>
+
+          <h4>Applications</h4>
+
+          <ul>
+            <li>University management system</li>
+            <li>Banking database</li>
+            <li>Hospital management system</li>
+            <li>E-commerce platforms</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="weak-entity" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">78% Probability</span>
+          <span class="badge badge-purple">2024-25 Q2(c)</span>
+          <h3>Weak Entity Set</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            A weak entity set is an entity set that cannot be uniquely identified by its own attributes alone.
+          </div>
+
+          <h4>Main Characteristics</h4>
+
+          <ul>
+            <li>Does not have sufficient attributes to form primary key</li>
+            <li>Depends on strong entity for existence</li>
+            <li>Uses partial key (discriminator)</li>
+            <li>Connected using identifying relationship</li>
+          </ul>
+
+          <h4>Example</h4>
+
+<div class="diagram-box">EMPLOYEE(EmployeeID, Name)
+DEPENDENT(DependentName, Age)
+
+Dependent cannot be uniquely identified by name alone.
+It requires EmployeeID.
+
+Primary Key of DEPENDENT:
+(EmployeeID, DependentName)</div>
+
+          <h4>ER Representation</h4>
+
+<div class="diagram-box">Double Rectangle  → Weak Entity
+Double Diamond    → Identifying Relationship
+Dashed Underline  → Partial Key</div>
+
+          <h4>Why Called Weak?</h4>
+
+          <p>Because the entity cannot exist independently without related strong entity.</p>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Represents dependent objects clearly</li>
+            <li>Improves real-world modeling</li>
+            <li>Maintains relationship consistency</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="constraints" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">80% Probability</span>
+          <span class="badge badge-purple">Repeated Topic</span>
+          <h3>Integrity Constraints in DBMS</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            Integrity constraints are rules applied on database to maintain correctness and consistency of data.
+          </div>
+
+          <h4>Types of Integrity Constraints</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Constraint</th>
+              <th>Description</th>
+            </tr>
+            <tr>
+              <td>Domain Constraint</td>
+              <td>Attribute values must belong to valid domain</td>
+            </tr>
+            <tr>
+              <td>Entity Integrity</td>
+              <td>Primary key cannot be NULL</td>
+            </tr>
+            <tr>
+              <td>Referential Integrity</td>
+              <td>Foreign key must reference valid tuple</td>
+            </tr>
+            <tr>
+              <td>Key Constraint</td>
+              <td>Key values must be unique</td>
+            </tr>
+          </table>
+
+          <h4>Domain Constraint Example</h4>
+
+<div class="code-block">Age INT CHECK(Age > 0)</div>
+
+          <h4>Entity Integrity Example</h4>
+
+<div class="code-block">StudentID PRIMARY KEY
+→ Cannot contain NULL</div>
+
+          <h4>Referential Integrity Example</h4>
+
+<div class="code-block">Course(StudentID)
+REFERENCES Student(StudentID)</div>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Maintains database consistency</li>
+            <li>Prevents invalid data</li>
+            <li>Improves reliability</li>
+            <li>Maintains relationship correctness</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="er-components" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-green">70% Probability</span>
+          <span class="badge badge-purple">Important Theory</span>
+          <h3>Components of ER Model</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            ER model consists of entities, attributes, relationships, and constraints used for conceptual database design.
+          </div>
+
+          <h4>1. Entity</h4>
+
+          <p>An entity is a real-world object distinguishable from others.</p>
+
+<div class="diagram-box">Examples:
+Student
+Employee
+Course</div>
+
+          <h4>2. Attributes</h4>
+
+          <p>Attributes describe properties of entities.</p>
+
+<div class="diagram-box">Student(StudentID, Name, Branch)</div>
+
+          <h4>Types of Attributes</h4>
+
+          <ul>
+            <li>Simple attribute</li>
+            <li>Composite attribute</li>
+            <li>Derived attribute</li>
+            <li>Multi-valued attribute</li>
+          </ul>
+
+          <h4>3. Relationship</h4>
+
+          <p>Association between entities.</p>
+
+<div class="diagram-box">Student --- Enrolls --- Course</div>
+
+          <h4>Relationship Types</h4>
+
+          <table class="styled-table">
+            <tr>
+              <th>Type</th>
+              <th>Meaning</th>
+            </tr>
+            <tr>
+              <td>One-to-One</td>
+              <td>One entity related to one entity</td>
+            </tr>
+            <tr>
+              <td>One-to-Many</td>
+              <td>One entity related to many entities</td>
+            </tr>
+            <tr>
+              <td>Many-to-Many</td>
+              <td>Many entities related to many entities</td>
+            </tr>
+          </table>
+
+          <h4>4. Constraints</h4>
+
+          <p>Rules that database must follow.</p>
+        </div>
+      </div>
+
+      <div id="mapping" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-green">68% Probability</span>
+          <span class="badge badge-purple">Expected</span>
+          <h3>ER to Relational Mapping</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="def-box">
+            ER to relational mapping converts ER diagrams into relational database schema.
+          </div>
+
+          <h4>Mapping Rules</h4>
+
+          <h4>1. Strong Entity Mapping</h4>
+
+<div class="diagram-box">Entity: Student(StudentID, Name)
+
+Relation:
+Student(StudentID PRIMARY KEY, Name)</div>
+
+          <h4>2. Weak Entity Mapping</h4>
+
+<div class="diagram-box">Dependent(EmployeeID, DependentName)
+
+Relation:
+Dependent(EmployeeID, DependentName)
+Primary Key:
+(EmployeeID, DependentName)</div>
+
+          <h4>3. One-to-Many Relationship</h4>
+
+          <p>Foreign key added on many side.</p>
+
+<div class="diagram-box">Department(DeptID)
+Employee(EmpID, DeptID)</div>
+
+          <h4>4. Many-to-Many Relationship</h4>
+
+          <p>Create separate relation.</p>
+
+<div class="diagram-box">Student(StudentID)
+Course(CourseID)
+Enrollment(StudentID, CourseID)</div>
+
+          <h4>Advantages</h4>
+
+          <ul>
+            <li>Converts conceptual model into implementation model</li>
+            <li>Helps schema generation</li>
+            <li>Maintains relationships correctly</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="university-er" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">16 Marks</span>
+          <span class="badge badge-orange">82% Probability</span>
+          <span class="badge badge-purple">2024-25 Q4</span>
+          <h3>University System Database Design</h3>
+        </div>
+
+        <div class="q-card-body">
+          <div class="tip-box">
+            Important Part-III question combining ER diagram, schema design, and SQL implementation.
+          </div>
+
+          <h4>Requirements</h4>
+
+          <ul>
+            <li>Student registration</li>
+            <li>Course management</li>
+            <li>Faculty assignment</li>
+            <li>Grade calculation</li>
+          </ul>
+
+          <h4>Main Entities</h4>
+
+<div class="diagram-box">1. STUDENT(StudentID, Name, Branch, Semester)
+2. COURSE(CourseID, CourseName, Credits)
+3. FACULTY(FacultyID, FacultyName, Department)
+4. ENROLLMENT(StudentID, CourseID, Grade)
+5. TEACHES(FacultyID, CourseID)</div>
+
+          <h4>ER Diagram (Text Format)</h4>
+
+<div class="diagram-box">+-----------+       ENROLLS       +-----------+
+|  STUDENT  |---------------------|  COURSE   |
++-----------+                     +-----------+
+      |                                   |
+      |                                   |
+      |                                   |
+      |              TEACHES              |
+      +-----------------------------------+
+                      |
+                +-----------+
+                | FACULTY   |
+                +-----------+</div>
+
+          <h4>Relational Schema</h4>
+
+<div class="code-block">STUDENT(
+    StudentID PRIMARY KEY,
+    Name,
+    Branch,
+    Semester
+)
+
+COURSE(
+    CourseID PRIMARY KEY,
+    CourseName,
+    Credits
+)
+
+FACULTY(
+    FacultyID PRIMARY KEY,
+    FacultyName,
+    Department
+)
+
+ENROLLMENT(
+    StudentID,
+    CourseID,
+    Grade,
+    PRIMARY KEY(StudentID, CourseID),
+    FOREIGN KEY(StudentID) REFERENCES STUDENT(StudentID),
+    FOREIGN KEY(CourseID) REFERENCES COURSE(CourseID)
+)
+
+TEACHES(
+    FacultyID,
+    CourseID,
+    PRIMARY KEY(FacultyID, CourseID)
+)</div>
+
+          <h4>SQL Queries</h4>
+
+          <h4>1. Register Student</h4>
+
+<div class="code-block">INSERT INTO STUDENT
+VALUES(101, 'Rahul', 'CSE', 5);</div>
+
+          <h4>2. Enroll Student into Course</h4>
+
+<div class="code-block">INSERT INTO ENROLLMENT
+VALUES(101, 'CS501', 'A');</div>
+
+          <h4>3. Display Student Grades</h4>
+
+<div class="code-block">SELECT S.Name, C.CourseName, E.Grade
+FROM STUDENT S
+JOIN ENROLLMENT E
+ON S.StudentID = E.StudentID
+JOIN COURSE C
+ON E.CourseID = C.CourseID;</div>
+
+          <h4>4. Find Faculty Teaching Courses</h4>
+
+<div class="code-block">SELECT FacultyName, CourseID
+FROM FACULTY F
+JOIN TEACHES T
+ON F.FacultyID = T.FacultyID;</div>
+
+          <h4>Advantages of This Design</h4>
+
+          <ul>
+            <li>Reduces redundancy</li>
+            <li>Maintains integrity constraints</li>
+            <li>Supports efficient querying</li>
+            <li>Easy to extend for attendance, exams, timetable etc.</li>
+          </ul>
+
+          <div class="note-box">
+            Exam tip: In ER design questions always include entities, relationships, keys, schema, and sample SQL queries.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+ </div>
+
+</main>
+
+<button class="scroll-top" type="button" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

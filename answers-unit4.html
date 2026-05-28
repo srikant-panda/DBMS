@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 4: Normalization & FDs — DBMS RCS5C002</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav>
+  <a href="index.html" class="nav-brand">DBMS <span>RCS5C002</span></a>
+  <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  <ul class="nav-links" id="primary-nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="questions.html">All Questions</a></li>
+    <li><a href="answers-unit1.html">Unit 1</a></li>
+    <li><a href="answers-unit2.html">Unit 2</a></li>
+    <li><a href="answers-unit3.html">Unit 3</a></li>
+    <li><a href="answers-unit4.html" class="active">Unit 4</a></li>
+    <li><a href="answers-unit5.html">Unit 5</a></li>
+    <li><a href="answers-unit6.html">Unit 6</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-tag">Unit 4</span>
+    <span class="nav-tag nav-tag-muted">Most Important</span>
+  </div>
+</nav>
+
+<div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill"></div></div>
+
+<main id="main">
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Unit 4</div>
+    <h1>Unit 4: Normalization & Functional Dependencies</h1>
+    <p>The most important unit — appears at all 3 mark levels in both papers.</p>
+  </div>
+</div>
+
+<div class="container">
+  <div class="page-layout" style="padding: 2rem 0;">
+
+    <details class="toc" open>
+      <summary class="toc-title">Contents</summary>
+      <ul class="toc-links">
+        <li><a href="#fd-def">Functional Dependency <span class="toc-marks">2M</span></a></li>
+        <li><a href="#armstrongs">Armstrong's Axioms <span class="toc-marks">2M</span></a></li>
+        <li><a href="#1nf-def">1NF Definition <span class="toc-marks">2M</span></a></li>
+        <li><a href="#closure">FD Closure (Numerical) <span class="toc-marks">6M</span></a></li>
+        <li><a href="#normal-forms">1NF + 2NF + 3NF <span class="toc-marks">6M</span></a></li>
+        <li><a href="#bcnf">BCNF Significance <span class="toc-marks">6M</span></a></li>
+        <li><a href="#3nf">3NF Properties <span class="toc-marks">6M</span></a></li>
+        <li><a href="#bcnf-numerical">BCNF Numerical <span class="toc-marks">16M</span></a></li>
+        <li><a href="#lossless">Lossless Decomposition <span class="toc-marks">16M</span></a></li>
+      </ul>
+    </details>
+
+    <div class="content">
+
+      <!-- 2-MARK ANSWERS -->
+
+      <div id="fd-def" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-red">92% Probability</span>
+          <span class="badge badge-purple">2024-25 Part I</span>
+          <h3>Define Functional Dependency</h3>
+        </div>
+        <div class="q-card-body">
+          <div class="def-box">A <strong>functional dependency</strong> X → Y holds on relation R if for every valid relation instance r(R), whenever two tuples t1 and t2 agree on attribute set X, they must also agree on attribute set Y. i.e., t1[X] = t2[X] ⟹ t1[Y] = t2[Y].</div>
+          <h4>Example</h4>
+          <p>In a Student table with attributes (Roll_No, Name, Branch):<br>
+          <strong>Roll_No → Name</strong> (each roll number determines exactly one name)<br>
+          <strong>Roll_No → Branch</strong> (each roll number determines exactly one branch)</p>
+          <h4>Types</h4>
+          <ul>
+            <li><strong>Trivial FD:</strong> X → Y where Y ⊆ X (e.g., {A,B} → A)</li>
+            <li><strong>Non-trivial FD:</strong> X → Y where Y ⊄ X (useful FDs)</li>
+            <li><strong>Full FD:</strong> Y depends on the whole key, not a subset</li>
+            <li><strong>Partial FD:</strong> Y depends on a proper subset of the key</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="armstrongs" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-red">90% Probability</span>
+          <span class="badge badge-purple">2024-25 Part I</span>
+          <h3>Armstrong's Axioms for Functional Dependencies</h3>
+        </div>
+        <div class="q-card-body">
+          <p>Armstrong's axioms are a set of <strong>sound and complete</strong> inference rules to derive all functional dependencies from a given set F.</p>
+          <h4>Three Primary Axioms</h4>
+          <table class="styled-table">
+            <tr><th>Axiom</th><th>Rule</th><th>Meaning</th></tr>
+            <tr><td><strong>Reflexivity</strong></td><td>If Y ⊆ X, then X → Y</td><td>A set always determines any subset</td></tr>
+            <tr><td><strong>Augmentation</strong></td><td>If X → Y, then XZ → YZ</td><td>Adding attributes to both sides is valid</td></tr>
+            <tr><td><strong>Transitivity</strong></td><td>If X → Y and Y → Z, then X → Z</td><td>FDs can be chained</td></tr>
+          </table>
+          <h4>Derived Rules (from primary axioms)</h4>
+          <ul>
+            <li><strong>Union:</strong> If X→Y and X→Z then X→YZ</li>
+            <li><strong>Decomposition:</strong> If X→YZ then X→Y and X→Z</li>
+            <li><strong>Pseudotransitivity:</strong> If X→Y and WY→Z then WX→Z</li>
+          </ul>
+          <div class="note-box">These axioms are used to compute the closure X⁺ of an attribute set X.</div>
+        </div>
+      </div>
+
+      <div id="1nf-def" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">2 Marks</span>
+          <span class="badge badge-orange">83% Probability</span>
+          <span class="badge badge-purple">2024-25 Part I</span>
+          <h3>Define 1NF with an Example</h3>
+        </div>
+        <div class="q-card-body">
+          <div class="def-box">A relation is in <strong>First Normal Form (1NF)</strong> if every attribute contains only <strong>atomic (indivisible) values</strong> — no multi-valued or composite attributes are allowed.</div>
+          <h4>Violation Example (NOT in 1NF)</h4>
+          <div class="diagram-box">Student(Roll_No, Name, Courses)
+Roll_No | Name  | Courses
+101     | Ravi  | DBMS, OS, CN      ← multi-valued: VIOLATION</div>
+          <h4>After converting to 1NF</h4>
+          <div class="diagram-box">Student(Roll_No, Name, Course)
+Roll_No | Name  | Course
+101     | Ravi  | DBMS
+101     | Ravi  | OS
+101     | Ravi  | CN               ← atomic values: 1NF satisfied</div>
+          <p>Each cell must contain exactly one value. Repeating groups and arrays are not allowed.</p>
+        </div>
+      </div>
+
+      <!-- 6-MARK ANSWERS -->
+
+      <div id="closure" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-red">95% Probability</span>
+          <span class="badge badge-purple">2024-25 Q2(k) & Q2(e)</span>
+          <h3>FD Closure & Candidate Key — Numerical</h3>
+        </div>
+        <div class="q-card-body">
+          <div class="tip-box"><strong>Exam Question (2024-25 Q2k):</strong> R(A,B,C,D,E,F) with F = {A→BC, B→CD, D→EF, BC→AG, ABG→DF}. Find closure of each determinant. Find candidate key.</div>
+
+          <h4>Closure Algorithm (Standard Steps)</h4>
+          <ol>
+            <li>Start with the given attribute set X, set X⁺ = X</li>
+            <li>Repeat: for each FD Y→Z in F, if Y ⊆ X⁺, add Z to X⁺</li>
+            <li>Stop when X⁺ doesn't change</li>
+          </ol>
+
+          <h4>Solved: Closure of each determinant</h4>
+          <div class="code-block"><span class="cm">Given F = {A→BC, B→CD, D→EF, BC→AG, ABG→DF}</span>
+
+<span class="kw">A⁺:</span>
+Start: {A}
+A→BC → add B,C → {A,B,C}
+B→CD → add D (C already in) → {A,B,C,D}
+D→EF → add E,F → {A,B,C,D,E,F}
+BC→AG → add G (A already in) → {A,B,C,D,E,F,G}
+A⁺ = {A,B,C,D,E,F,G} <span class="cm">← covers ALL attributes</span>
+
+<span class="kw">B⁺:</span>
+Start: {B}
+B→CD → {B,C,D}
+D→EF → {B,C,D,E,F}
+BC→AG → B,C present → add A,G → {A,B,C,D,E,F,G}
+B⁺ = {A,B,C,D,E,F,G} <span class="cm">← also covers ALL</span>
+
+<span class="kw">D⁺:</span>
+Start: {D}
+D→EF → {D,E,F}
+No more applicable → D⁺ = {D,E,F}
+
+<span class="kw">BC⁺:</span>
+Start: {B,C}
+B→CD → add D → {B,C,D}
+D→EF → add E,F → {B,C,D,E,F}
+BC→AG → add A,G → {A,B,C,D,E,F,G}
+BC⁺ = {A,B,C,D,E,F,G} <span class="cm">← covers ALL</span>
+
+<span class="kw">ABG⁺:</span>
+Start: {A,B,G}
+A→BC → add C → {A,B,C,G}
+B→CD → add D → {A,B,C,D,G}
+D→EF → add E,F → {A,B,C,D,E,F,G}
+ABG⁺ = {A,B,C,D,E,F,G}</div>
+
+          <h4>Finding Candidate Keys</h4>
+          <p>A candidate key is a minimal set of attributes whose closure = all attributes {A,B,C,D,E,F,G}.</p>
+          <ul>
+            <li><strong>A⁺ = {A,B,C,D,E,F,G}</strong> → A is a superkey. Is it minimal? Can we remove A? No. So <strong>A is a candidate key.</strong></li>
+            <li><strong>B⁺ = {A,B,C,D,E,F,G}</strong> → B is a superkey. Is it minimal? Yes (B alone). So <strong>B is a candidate key.</strong></li>
+            <li>BC⁺ = all, but B alone is a key, so BC is not minimal (not a candidate key).</li>
+          </ul>
+          <div class="note-box"><strong>Candidate Keys: {A} and {B}</strong></div>
+        </div>
+      </div>
+
+      <div id="normal-forms" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-orange">80% Probability</span>
+          <span class="badge badge-purple">2023-24 Q3(a), 2024-25 Part-II</span>
+          <h3>Normalization — 1NF, 2NF, 3NF with Examples</h3>
+        </div>
+        <div class="q-card-body">
+          <div class="def-box"><strong>Normalization</strong> is the process of organizing a relational database to reduce data redundancy and improve data integrity by decomposing relations into smaller, well-structured relations.</div>
+
+          <h4>1NF — First Normal Form</h4>
+          <p>A table is in 1NF if all attributes contain atomic values and there are no repeating groups.</p>
+          <div class="diagram-box">NOT in 1NF (multi-valued attribute):
+EmpID | Name  | Skills
+E001  | Aman  | Java, Python, C++
+
+IN 1NF (atomic values):
+EmpID | Name  | Skill
+E001  | Aman  | Java
+E001  | Aman  | Python
+E001  | Aman  | C++</div>
+
+          <h4>2NF — Second Normal Form</h4>
+          <p>A table is in 2NF if it is in 1NF AND there are no <strong>partial dependencies</strong> (every non-key attribute is fully functionally dependent on the entire primary key).</p>
+          <div class="diagram-box">Table: OrderDetail(OrderID, ProductID, ProductName, Quantity)
+Primary Key: (OrderID, ProductID)
+
+Problem: ProductID → ProductName  ← PARTIAL DEPENDENCY
+(ProductName depends only on ProductID, not the full key)
+
+Fix — Decompose into:
+Order(OrderID, ProductID, Quantity)       ← 2NF
+Product(ProductID, ProductName)           ← 2NF</div>
+
+          <h4>3NF — Third Normal Form</h4>
+          <p>A table is in 3NF if it is in 2NF AND there are no <strong>transitive dependencies</strong> (non-key attributes do not depend on other non-key attributes).</p>
+          <div class="diagram-box">Table: Employee(EmpID, DeptID, DeptName)
+Primary Key: EmpID
+
+Problem: EmpID → DeptID → DeptName  ← TRANSITIVE DEPENDENCY
+
+Fix — Decompose into:
+Employee(EmpID, DeptID)           ← 3NF
+Department(DeptID, DeptName)      ← 3NF</div>
+
+          <table class="styled-table" style="margin-top:12px;">
+            <tr><th>Normal Form</th><th>Removes</th><th>Requirement</th></tr>
+            <tr><td>1NF</td><td>Multi-valued & composite attributes</td><td>Atomic values only</td></tr>
+            <tr><td>2NF</td><td>Partial dependencies</td><td>1NF + no partial FDs</td></tr>
+            <tr><td>3NF</td><td>Transitive dependencies</td><td>2NF + no transitive FDs</td></tr>
+            <tr><td>BCNF</td><td>All anomalies based on FDs</td><td>Every determinant is a superkey</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div id="bcnf" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-red">90% Probability</span>
+          <span class="badge badge-purple">2024-25 Q2(f)</span>
+          <h3>Significance of BCNF in Database Design</h3>
+        </div>
+        <div class="q-card-body">
+          <div class="def-box">A relation R is in <strong>Boyce-Codd Normal Form (BCNF)</strong> if for every non-trivial FD X → Y, X must be a <strong>superkey</strong> of R.</div>
+          <h4>BCNF vs 3NF</h4>
+          <p>BCNF is stronger than 3NF. A relation in BCNF is always in 3NF, but not vice versa.</p>
+          <div class="diagram-box">Example: Course_Advisor(Student, Course, Advisor)
+FDs: (Student, Course) → Advisor
+     Advisor → Course
+
+Primary Key: (Student, Course)
+
+Check BCNF:
+Advisor → Course: is Advisor a superkey? NO → BCNF violated!
+(but this relation IS in 3NF)
+
+BCNF Decomposition:
+R1(Advisor, Course)    — Advisor is key here
+R2(Student, Advisor)   — (Student, Advisor) is key here</div>
+          <h4>Why BCNF is Significant</h4>
+          <ul>
+            <li><strong>Eliminates all FD-based redundancy</strong> — stronger guarantee than 3NF</li>
+            <li><strong>Prevents update anomalies</strong> — changing one fact in one place is enough</li>
+            <li><strong>Ensures lossless join</strong> — data can be reconstructed without spurious tuples</li>
+          </ul>
+          <h4>Trade-off</h4>
+          <p>BCNF does <strong>not always preserve all functional dependencies</strong>. Sometimes we must choose between BCNF (no redundancy) and 3NF (dependency preservation).</p>
+          <div class="tip-box"><strong>Exam Tip:</strong> BCNF = every determinant is a superkey. If any FD has a non-superkey on the left, BCNF is violated.</div>
+        </div>
+      </div>
+
+      <div id="3nf" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">6 Marks</span>
+          <span class="badge badge-green">72% Probability</span>
+          <span class="badge badge-purple">2023-24 Part-II</span>
+          <h3>Does 3NF satisfy Lossless Decomposition and Dependency Preservation?</h3>
+        </div>
+        <div class="q-card-body">
+          <p><strong>Answer: YES — 3NF guarantees both lossless decomposition AND dependency preservation.</strong></p>
+          <h4>1. Lossless Decomposition in 3NF</h4>
+          <p>The 3NF synthesis algorithm always produces a lossless-join decomposition. This means when we join the decomposed relations, we get back exactly the original relation — no spurious (fake) tuples.</p>
+          <div class="note-box">Theorem: Every 3NF decomposition obtained by the synthesis algorithm is lossless.</div>
+          <h4>2. Dependency Preservation in 3NF</h4>
+          <p>All functional dependencies from the original relation are preserved (can be checked) in the decomposed relations without needing to perform joins.</p>
+          <div class="diagram-box">Example: R(A, B, C) with FDs: A→B, B→C, C→A
+
+3NF Decomposition: R1(A,B), R2(B,C)
+- A→B preserved in R1 ✓
+- B→C preserved in R2 ✓
+- C→A: can check using transitivity ✓
+Both lossless and dependency-preserving!</div>
+          <h4>BCNF vs 3NF Comparison</h4>
+          <table class="styled-table">
+            <tr><th>Property</th><th>BCNF</th><th>3NF</th></tr>
+            <tr><td>Lossless Join</td><td>✓ Always</td><td>✓ Always</td></tr>
+            <tr><td>Dependency Preservation</td><td>✗ Not always</td><td>✓ Always</td></tr>
+            <tr><td>Redundancy Elimination</td><td>✓ Complete</td><td>Partial</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- 16-MARK ANSWERS -->
+
+      <div id="bcnf-numerical" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">16 Marks</span>
+          <span class="badge badge-red">90% Probability</span>
+          <span class="badge badge-purple">2024-25 Q2(l), 2023-24 Q3(b)</span>
+          <h3>Find Candidate Keys + Normalize to BCNF — Full Numerical</h3>
+        </div>
+        <div class="q-card-body">
+          <div class="tip-box"><strong>Exam Question (2024-25 Q2l):</strong> R(A,B,C,D,E,F) with FDs {A→C, B→E, AB→C, C→D, E→F}. Normalize R up to BCNF. Is it preserving dependency?</div>
+
+          <h4>Step 1: Find Attribute Closures</h4>
+          <div class="code-block">F = {A→C, B→E, AB→C, C→D, E→F}
+
+A⁺ = {A} → A→C → {A,C} → C→D → {A,C,D}
+     No more. A⁺ = {A,C,D}  ← not all attrs, not a key alone
+
+B⁺ = {B} → B→E → {B,E} → E→F → {B,E,F}
+     B⁺ = {B,E,F}  ← not all attrs
+
+AB⁺ = {A,B} → A→C → {A,B,C} → B→E → {A,B,C,E}
+     → C→D → {A,B,C,D,E} → E→F → {A,B,C,D,E,F}
+     AB⁺ = {A,B,C,D,E,F} = ALL ATTRIBUTES ✓</div>
+
+          <h4>Step 2: Find Candidate Keys</h4>
+          <p>AB⁺ = all attributes → AB is a superkey. Can we remove A or B?</p>
+          <ul>
+            <li>A⁺ = {A,C,D} ≠ all → A alone is not a key</li>
+            <li>B⁺ = {B,E,F} ≠ all → B alone is not a key</li>
+          </ul>
+          <div class="note-box"><strong>Candidate Key: AB</strong> (the only candidate key)</div>
+
+          <h4>Step 3: Check which FDs violate BCNF</h4>
+          <p>For BCNF: every determinant must be a superkey. Superkey = {AB} or any superset.</p>
+          <div class="code-block">A→C:  Is A a superkey? A⁺={A,C,D} ≠ all → NO → BCNF VIOLATED
+B→E:  Is B a superkey? B⁺={B,E,F} ≠ all → NO → BCNF VIOLATED
+AB→C: Is AB a superkey? AB⁺=all → YES → OK
+C→D:  Is C a superkey? C⁺={C,D} ≠ all → NO → BCNF VIOLATED
+E→F:  Is E a superkey? E⁺={E,F} ≠ all → NO → BCNF VIOLATED</div>
+
+          <h4>Step 4: BCNF Decomposition</h4>
+          <p>Take the most violating FD and decompose. Repeat until all relations are in BCNF.</p>
+          <div class="code-block">Decompose on A→C:
+R1(A, C, D) — because A→C and C→D
+R2(A, B, E, F) — remaining attrs with key AB
+
+Check R1(A,C,D):
+FDs applicable: A→C, C→D
+A⁺ in R1 = {A,C,D} = all of R1 → A is key of R1
+A→C: A is superkey ✓
+C→D: C⁺={C,D} ≠ R1 → BCNF violated in R1!
+
+Decompose R1 on C→D:
+R1a(C, D) — C is key, C→D is only FD, OK ✓
+R1b(A, C) — A is key, A→C is only FD, OK ✓
+
+Check R2(A, B, E, F):
+FDs applicable: B→E, E→F
+AB is key of R2
+B→E: B is not superkey of R2 → BCNF violated!
+
+Decompose R2 on B→E:
+R2a(B, E, F) — B→E, E→F; B is key ✓ (B⁺={B,E,F}=all of R2a)
+R2b(A, B) — A,B form key; no non-trivial FDs ✓
+
+Final BCNF decomposition:
+R1a(C, D)    — key: C
+R1b(A, C)    — key: A
+R2a(B, E, F) — key: B
+R2b(A, B)    — key: AB</div>
+
+          <h4>Step 5: Is it Dependency Preserving?</h4>
+          <div class="code-block">Original FDs: {A→C, B→E, AB→C, C→D, E→F}
+
+Check each FD:
+A→C:  in R1b(A,C) ✓
+B→E:  in R2a(B,E,F) ✓
+AB→C: A→C in R1b, then AB→C follows ✓
+C→D:  in R1a(C,D) ✓
+E→F:  in R2a(B,E,F) ✓
+
+All FDs preserved! → Dependency Preserving: YES ✓</div>
+          <div class="note-box"><strong>Final Answer:</strong> BCNF decomposition: R1a(C,D), R1b(A,C), R2a(B,E,F), R2b(A,B). It IS dependency preserving.</div>
+        </div>
+      </div>
+
+      <div id="lossless" class="q-card">
+        <div class="q-card-header">
+          <span class="badge badge-blue">16 Marks</span>
+          <span class="badge badge-orange">78% Probability</span>
+          <span class="badge badge-purple">2023-24 Q6</span>
+          <h3>Lossless Decomposition Check + Eliminate Redundant FDs</h3>
+        </div>
+        <div class="q-card-body">
+          <div class="tip-box"><strong>Exam Question (2023-24 Q6):</strong> Check lossless/lossy for given decompositions. Eliminate redundant FDs from given sets.</div>
+
+          <h4>What is Lossy Decomposition?</h4>
+          <div class="def-box">A decomposition of R into R1 and R2 is <strong>lossless</strong> if R1 ⋈ R2 = R (natural join gives back exactly the original relation). If the join produces extra spurious tuples, it is <strong>lossy</strong>.</div>
+
+          <h4>Lossless Join Test (for 2-relation decomposition)</h4>
+          <p>Decomposition of R into R1 and R2 is lossless if:</p>
+          <div class="def-box">(R1 ∩ R2) → R1  OR  (R1 ∩ R2) → R2</div>
+          <p>i.e., the common attributes form a key for at least one of the two decomposed relations.</p>
+
+          <h4>Example: Check R(ABCD) decomposed into R1(AD), R2(AB), R3(BE), R4(CDE), R5(AE)</h4>
+          <p>FDs: F = {A→C, B→C, C→D, DE→C, CE→A}</p>
+          <div class="code-block">This uses the CHASE algorithm:
+Create a table with one row per Ri, columns for each attribute of R.
+
+        A    B    C    D    E
+R1(AD)  a1   b12  b13  a4   b15
+R2(AB)  a1   a2   b23  b24  b25
+R3(BE)  b31  a2   b33  b34  a5
+R4(CDE) b41  b42  a3   a4   a5
+R5(AE)  a1   b52  b53  b54  a5
+
+Apply FDs repeatedly to make cells equal.
+If a row becomes all 'a' symbols → LOSSLESS</div>
+
+          <h4>Eliminating Redundant FDs — Example</h4>
+          <div class="tip-box"><strong>Q (2023-24):</strong> F = {X→Y, Y→X, Y→Z, Z→Y, X→Z, Z→X}. Eliminate redundant FDs.</div>
+          <div class="code-block">F = {X→Y, Y→X, Y→Z, Z→Y, X→Z, Z→X}
+
+Step 1: Check if X→Z is redundant.
+  Without X→Z: can we derive X→Z from remaining FDs?
+  X→Y (yes), Y→Z (yes) → X→Z by transitivity → X→Z IS REDUNDANT
+
+Step 2: Check Y→X is redundant.
+  Without Y→X: Y→Z, Z→X → Y→X by transitivity → Y→X IS REDUNDANT
+
+Step 3: Check Z→Y is redundant.
+  Without Z→Y: Z→X, X→Y → Z→Y by transitivity → Z→Y IS REDUNDANT
+
+Minimal (non-redundant) cover: {X→Y, Y→Z, Z→X}
+This preserves all original dependencies through transitivity.</div>
+
+          <div class="note-box"><strong>Canonical Cover Algorithm:</strong> (1) Use decomposition rule to split RHS to single attr. (2) Remove extraneous attributes from LHS. (3) Remove redundant FDs. The result is the canonical cover Fc.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  DBMS Exam Prep · RCS5C002 · <a href="index.html">← Home</a> · <a href="answers-unit5.html">Unit 5 →</a>
+</footer>
+<button class="scroll-top" type="button" aria-label="Back to top">↑</button>
+<script src="script.js"></script>
+</body>
+</html>
